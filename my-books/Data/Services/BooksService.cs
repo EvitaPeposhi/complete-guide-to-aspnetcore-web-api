@@ -92,5 +92,12 @@ namespace my_books.Data.Services
                 _context.SaveChanges();
             }
         }
+
+        public List<Book> SearchBooksByTitle(string title)
+        {
+            return _context.Books
+                .Where(book => book.Title.Contains(title))
+                .ToList();
+        }
     }
 }

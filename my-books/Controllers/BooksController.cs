@@ -29,6 +29,18 @@ namespace my_books.Controllers
             return Ok(allBooks);
         }
 
+        [HttpGet("search-books")]
+        public IActionResult SearchBooksByTitle(string title)
+        {
+            if (string.IsNullOrWhiteSpace(title))
+            {
+                return BadRequest("Title is required.");
+            }
+
+            var books = _booksService.SearchBooksByTitle(title);
+            return Ok(books);
+        }
+
         [Authorize(Roles = UserRoles.Admin)]
         [HttpGet("get-book-by-id/{id}")]
         public IActionResult GetBookById(int id)
